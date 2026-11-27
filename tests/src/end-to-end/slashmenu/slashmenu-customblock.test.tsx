@@ -25,7 +25,7 @@ describe("Slash menu in custom (alert) block – issue #2531", () => {
     await waitForSelector(EDITOR_SELECTOR);
   });
 
-  test("opens slash menu when / is typed at end of alert block content (no preceding space)", async () => {
+  test("does not open slash menu when / is typed directly after text in an alert block", async () => {
     // Click into the editable content area of the alert block
     const alertContent = document.querySelector(
       '[data-content-type="alert"] .bn-inline-content',
@@ -34,9 +34,8 @@ describe("Slash menu in custom (alert) block – issue #2531", () => {
     await userEvent.keyboard("{End}");
 
     await userEvent.keyboard("/");
-    await expectElement(
-      await waitForSelector(SLASH_MENU_SELECTOR),
-    ).toBeVisible();
+    await expect.poll(() => alertContent.textContent).toMatch(/alert\/$/);
+    expect(document.querySelector(SLASH_MENU_SELECTOR)).toBeNull();
   });
 
   test("opens slash menu when / is typed after a space inside alert block (the regression)", async () => {

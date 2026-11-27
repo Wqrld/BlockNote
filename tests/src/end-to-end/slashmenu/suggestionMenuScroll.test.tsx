@@ -22,7 +22,7 @@ async function openSlashMenuAt(y: number) {
   })!;
   const rect = paragraph.getBoundingClientRect();
   await clickAt(rect.right - 2, rect.top + rect.height / 2);
-  await userEvent.keyboard("{End}/");
+  await userEvent.keyboard("{End} /");
   const menu = await waitForSelector(".bn-suggestion-menu");
   await waitForSelector('.bn-suggestion-menu [role="option"]');
   await vi.waitFor(() =>

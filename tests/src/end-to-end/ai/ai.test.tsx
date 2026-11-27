@@ -40,7 +40,7 @@ describe("AI Menu Scroll Regression", () => {
     await window.__blockNoteWaitForEditorFocus();
 
     // Type /ai to open the slash menu and select the AI option
-    await userEvent.keyboard("/ai");
+    await userEvent.keyboard(" /ai");
 
     // Click the AI suggestion menu item to open the AI menu
     await page.getByRole("option", { name: /^Ask AI\b/ }).click();

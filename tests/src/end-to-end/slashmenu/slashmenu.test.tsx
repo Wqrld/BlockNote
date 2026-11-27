@@ -115,17 +115,17 @@ describe("Check SlashMenu Functionality", () => {
     });
     await focusOnEditor();
     await executeSlashCommand("h1");
-    await userEvent.keyboard("This is a h1");
+    await userEvent.keyboard("This is a h1 ");
     await executeSlashCommand("h2");
     await userEvent.keyboard("This is a h2{Enter}");
     await userEvent.keyboard("{Tab}");
     await executeSlashCommand("h3");
-    await userEvent.keyboard("This is a h3");
+    await userEvent.keyboard("This is a h3 ");
     await executeSlashCommand("paragraph");
     await userEvent.keyboard("This is a paragraph{Tab}");
-    await userEvent.keyboard("{ArrowUp}");
+    await userEvent.keyboard("{ArrowUp}{End}");
     await executeSlashCommand("numbered");
-    await userEvent.keyboard("This is{Enter}a numbered list");
+    await userEvent.keyboard("This is{Enter}a numbered list ");
     await executeSlashCommand("bullet");
     await userEvent.keyboard("And this is a bullet list");
     await waitForTextInEditor("And this is a bullet list");
@@ -135,7 +135,7 @@ describe("Check SlashMenu Functionality", () => {
       {
         type: "heading",
         props: { level: 1 },
-        content: text("This is a h1"),
+        content: text("This is a h1 "),
         children: [],
       },
       {
@@ -146,7 +146,7 @@ describe("Check SlashMenu Functionality", () => {
           {
             type: "heading",
             props: { level: 3 },
-            content: text("This is a h3"),
+            content: text("This is a h3 "),
             children: [
               {
                 type: "paragraph",
@@ -158,7 +158,7 @@ describe("Check SlashMenu Functionality", () => {
           { type: "numberedListItem", content: text("This is"), children: [] },
           {
             type: "numberedListItem",
-            content: text("a numbered list"),
+            content: text("a numbered list "),
             children: [],
           },
           {
@@ -190,7 +190,7 @@ describe("Slash command placement", () => {
           id: "heading",
           type: "heading",
           props: { level: 1 },
-          content: "Hello",
+          content: "Hello ",
         },
       ],
       trailingBlock: false,
@@ -225,7 +225,7 @@ describe("Slash command placement", () => {
         {
           id: "parent",
           type: "paragraph",
-          content: "A",
+          content: "A ",
           children: [{ id: "child", type: "paragraph", content: "B" }],
         },
       ],

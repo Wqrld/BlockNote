@@ -75,7 +75,7 @@ async function typeSlashAt(y: number, items: "loading" | "loaded" = "loaded") {
     "end",
   );
   editor.focus();
-  await userEvent.keyboard("/");
+  await userEvent.keyboard(" /");
   const menu = await waitForSelector(MENU);
   if (items === "loaded") {
     await waitForResults(menu, "");

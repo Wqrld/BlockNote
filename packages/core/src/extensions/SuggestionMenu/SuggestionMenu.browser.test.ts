@@ -5,7 +5,9 @@ import { SuggestionMenu } from "./SuggestionMenu.js";
 
 describe("SuggestionMenu", () => {
   it.for([
-    { content: "Hello world", input: "/", triggers: ["/"], expected: "/" },
+    { content: "Hello world ", input: "/", triggers: ["/"], expected: "/" },
+    { content: "", input: "/", triggers: ["/"], expected: "/" },
+    { content: "Hello", input: "@", triggers: ["@"], expected: "@" },
     { content: "img", input: ":", triggers: ["img:"], expected: "img:" },
     { content: "hello img", input: ":", triggers: ["img:"], expected: "img:" },
     { content: "img", input: ":", triggers: [":", "img:"], expected: "img:" },
@@ -37,6 +39,32 @@ describe("SuggestionMenu", () => {
       expect(editor.getBlock("paragraph")?.content).toEqual([
         { type: "text", text: content + input, styles: {} },
       ]);
+    },
+  );
+
+  it.for([
+    { content: "a", input: "/" },
+    { content: "a", input: "/b testing" },
+    { content: "a ", input: "/ b testing" },
+    { content: "", input: "/ " },
+  ])(
+    "has no open slash menu after typing $input after '$content'",
+    async ({ content, input }, { setupEditor }) => {
+      const { editor } = await setupEditor({
+        mountType: "dom",
+        initialContent: [{ id: "paragraph", type: "paragraph", content }],
+      });
+      const menu = editor.getExtension(SuggestionMenu)!;
+      menu.addSuggestionMenu({ triggerCharacter: "/" });
+      editor.setTextCursorPosition("paragraph", "end");
+
+      editor.focus();
+      await userEvent.keyboard(input);
+
+      await expect
+        .poll(() => editor.getBlock("paragraph")?.content)
+        .toEqual([{ type: "text", text: content + input, styles: {} }]);
+      expect(menu.shown()).toBe(false);
     },
   );
 

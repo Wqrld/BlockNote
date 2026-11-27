@@ -26,7 +26,7 @@ describe("AI menu appearance", () => {
     await userEvent.click(
       await waitForSelector(`${EDITOR_SELECTOR} ${PARAGRAPH_SELECTOR}`),
     );
-    await userEvent.keyboard("{End}/");
+    await userEvent.keyboard("{End} /");
     await userEvent.keyboard("ai");
     await expect
       .poll(

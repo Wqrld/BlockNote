@@ -1,4 +1,5 @@
 import { findParentNode } from "@tiptap/core";
+import { Node as ProsemirrorNode } from "prosemirror-model";
 import { EditorState, Plugin, PluginKey, Transaction } from "prosemirror-state";
 import { Decoration, DecorationSet, EditorView } from "prosemirror-view";
 
@@ -181,6 +182,19 @@ export type SuggestionMenuOptions = {
 
 const suggestionMenuPluginKey = new PluginKey("SuggestionMenuPlugin");
 
+// "/" is also common in regular text (e.g. "a/b" or "a / b"), so its menu only
+// opens at the start of a block or after whitespace, and closes if whitespace is
+// typed right after it.
+const SLASH_TRIGGER = "/";
+
+function followsText(doc: ProsemirrorNode, pos: number) {
+  const { parent, parentOffset } = doc.resolve(pos);
+
+  return /\S$/.test(
+    parent.textBetween(Math.max(0, parentOffset - 1), parentOffset),
+  );
+}
+
 /**
  * A ProseMirror plugin for suggestions, designed to make '/'-commands possible as well as mentions.
  *
@@ -347,6 +361,13 @@ export const SuggestionMenu = createExtension(({ editor }) => {
               newState.selection.from,
             );
 
+            if (
+              next.triggerCharacter === SLASH_TRIGGER &&
+              /^\s/.test(next.query)
+            ) {
+              return undefined;
+            }
+
             return next;
           },
         },
@@ -371,6 +392,9 @@ export const SuggestionMenu = createExtension(({ editor }) => {
                   from,
                 ) + text;
               if (trigger === input) {
+                if (trigger === SLASH_TRIGGER && followsText(doc, from)) {
+                  continue;
+                }
                 // Check the per-suggestion-menu filter before activating.
                 if (
                   menuOptions.shouldOpen &&
